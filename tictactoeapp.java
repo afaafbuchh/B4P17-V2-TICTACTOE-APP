@@ -6,13 +6,17 @@ public class tictactoeapp {
 
         int slot;
 
-        System.out.print("Enter a slot number (1 to 9): ");
+        System.out.print("Enter slot number (1 to 9): ");
         slot = sc.nextInt();
 
         if (slot >= 1 && slot <= 9) {
-            System.out.println("You selected slot number: " + slot);
+            int row = (slot - 1) / 3;
+            int col = (slot - 1) % 3;
+
+            System.out.println("Row Index: " + row);
+            System.out.println("Column Index: " + col);
         } else {
-            System.out.println("Invalid slot number! Please enter between 1 and 9.");
+            System.out.println("Invalid slot number!");
         }
 
         sc.close();
