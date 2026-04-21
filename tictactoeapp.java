@@ -1,28 +1,20 @@
-import java.util.Random;
+import java.util.Scanner;
 
 public class tictactoeapp {
     public static void main(String[] args) {
-        Random random = new Random();
+        Scanner sc = new Scanner(System.in);
 
-        String player1 = "Player";
-        String player2 = "Computer";
+        int slot;
 
-        // Randomly decide who plays first
-        boolean player1First = random.nextBoolean();
+        System.out.print("Enter a slot number (1 to 9): ");
+        slot = sc.nextInt();
 
-        // Randomly assign symbols
-        boolean player1X = random.nextBoolean();
-
-        String player1Symbol = player1X ? "X" : "O";
-        String player2Symbol = player1X ? "O" : "X";
-
-        if (player1First) {
-            System.out.println(player1 + " plays first.");
+        if (slot >= 1 && slot <= 9) {
+            System.out.println("You selected slot number: " + slot);
         } else {
-            System.out.println(player2 + " plays first.");
+            System.out.println("Invalid slot number! Please enter between 1 and 9.");
         }
 
-        System.out.println(player1 + " symbol: " + player1Symbol);
-        System.out.println(player2 + " symbol: " + player2Symbol);
+        sc.close();
     }
 }
