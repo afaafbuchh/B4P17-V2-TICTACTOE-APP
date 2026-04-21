@@ -10,6 +10,7 @@ public class tictactoeapp {
             {' ', ' ', ' '}
         };
 
+        char symbol = 'X';
         int slot;
 
         System.out.print("Enter slot number (1 to 9): ");
@@ -20,13 +21,23 @@ public class tictactoeapp {
             int col = (slot - 1) % 3;
 
             if (board[row][col] == ' ') {
-                System.out.println("Valid move! Cell is empty.");
+                board[row][col] = symbol;   // Update board
+                System.out.println("Board updated!");
+
+                // Display board
+                for (int i = 0; i < 3; i++) {
+                    for (int j = 0; j < 3; j++) {
+                        System.out.print(board[i][j] + " ");
+                    }
+                    System.out.println();
+                }
+
             } else {
                 System.out.println("Cell already occupied!");
             }
 
         } else {
-            System.out.println("Invalid move! Enter number between 1 and 9.");
+            System.out.println("Invalid move!");
         }
 
         sc.close();
