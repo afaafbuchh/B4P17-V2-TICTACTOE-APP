@@ -1,45 +1,45 @@
-import java.util.Scanner;
+import java.util.Random;
 
 public class tictactoeapp {
+
+    static char[][] board = {
+        {'1', '2', '3'},
+        {'4', '5', '6'},
+        {'7', '8', '9'}
+    };
+
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        computerMove();   // Computer makes random valid move
+        printBoard();
+    }
 
-        char[][] board = {
-            {' ', ' ', ' '},
-            {' ', ' ', ' '},
-            {' ', ' ', ' '}
-        };
+    // Method for computer random valid move
+    public static void computerMove() {
+        Random random = new Random();
+        int row, col;
 
-        char symbol = 'X';
-        int slot;
+        while (true) {
+            int move = random.nextInt(9) + 1; // Random number 1 to 9
 
-        System.out.print("Enter slot number (1 to 9): ");
-        slot = sc.nextInt();
+            row = (move - 1) / 3; // Convert to row
+            col = (move - 1) % 3; // Convert to column
 
-        if (slot >= 1 && slot <= 9) {
-            int row = (slot - 1) / 3;
-            int col = (slot - 1) % 3;
-
-            if (board[row][col] == ' ') {
-                board[row][col] = symbol;   // Update board
-                System.out.println("Board updated!");
-
-                // Display board
-                for (int i = 0; i < 3; i++) {
-                    for (int j = 0; j < 3; j++) {
-                        System.out.print(board[i][j] + " ");
-                    }
-                    System.out.println();
-                }
-
-            } else {
-                System.out.println("Cell already occupied!");
+            // Check if cell is empty
+            if (board[row][col] != 'X' && board[row][col] != 'O') {
+                board[row][col] = 'O'; // Computer symbol
+                System.out.println("Computer chose position: " + move);
+                break;
             }
-
-        } else {
-            System.out.println("Invalid move!");
         }
+    }
 
-        sc.close();
+    // Display board
+    public static void printBoard() {
+        for (int i = 0; i < 3; i++) {
+            System.out.println(board[i][0] + " | " + board[i][1] + " | " + board[i][2]);
+            if (i < 2) {
+                System.out.println("--+---+--");
+            }
+        }
     }
 }
